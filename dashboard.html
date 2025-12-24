@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="style_dash.css">
+	<title>Dashboard|PlayerLive</title>
+</head>
+<body>
+	<header>
+		<!--Aqui ficara o navegador e barra de status-->	
+		<ul class="nav_status">
+			<div class="logotipo">@&#60;DEV</div><!--logotipo-->
+			<div class="nivel-slot"><div class="nivel"></div><!--nivel--></div><!--nivel-->
+			<div class="barra_status"></div><!--barra status-->
+			<div class="configuracoes"></div><!--configuracoes-->
+			<div class="saida"></div><!--saida-->
+		</ul><!--Nav status-->
+		
+	</header>
+	<aside>
+		<!--Barra de menus e opções do usuario-->
+		<nav class="barra_principal">
+			<div class="imagem_usuario"></div><!--imagem_usuario-->
+			<nav class="nav_opcoes">
+				<input type="button" value="Home">
+				<input type="button" value="Perfil">
+				<input type="button" value="Conquistas">
+				<input type="button" value="Missões">
+				<input type="button" value="Opções">
+			</nav><!--nav_opcoes-->
+		</nav><!--barra_principal-->
+	</aside>
+	<main>
+		<!--Conteudo do site para editar-->
+
+		<div class="container_article">
+			<ul id="lista_selections">
+				<button id="status" onclick="clicado(this)" class="op_selecionado">Status</button>
+				<button id="condicao" onclick="clicado(this)">Condição</button>
+				<button id="vestimentas" onclick="clicado(this)">Vestimentas</button>
+				<button id="habilidades" onclick="clicado(this)">Habilidades</button>
+				<button id="consumo" onclick="clicado(this)">Consumo</button>
+			</ul>
+			<div class="quadro_opcoes">
+				
+
+
+			</div><!--quadro_opcoes-->
+		</div><!--container_article-->
+	</main>
+	<footer>
+		<p>&copy; Direitos reservados MGBROULI 2025 <br>Versão 1.0.0</p>
+	</footer>
+	
+	<script src="scripts/status.js"></script>
+	<script>
+		const selecoes = document.getElementById("lista_selections")
+
+		const filhos = selecoes.children
+		let existe = false
+		function clicado(index){
+			for (let i = 0; i < filhos.length; i++) {
+				filhos[i].classList.remove("op_selecionado")
+				
+				
+			}
+			if(index.id === "status" && existe == false){
+				mostraStatus()
+				existe = true
+			}
+			else{
+				removeStatus()
+				
+				
+			}
+
+			index.classList.add("op_selecionado")
+			
+		}
+	</script>
+</body>
+</html>
